@@ -4,38 +4,45 @@ description: >
   Edit CLAUDE.md / AGENTS.md in a browser-based markdown editor.
   Launches a local server on localhost:8000 with a live preview editor.
   Automatically detects Claude Code (edits CLAUDE.md) or other agents (edits AGENTS.md).
+  Use when user says "edit rules", "open editor", "edit CLAUDE.md", "edit AGENTS.md",
+  or invokes /ruledeck.
 disable-model-invocation: true
 allowed-tools: Bash(python3 *)
 ---
 
 # ruledeck
 
-Browser-based markdown editor for CLAUDE.md / AGENTS.md.
+Open a browser-based markdown editor for your project's agent instruction file.
 
-## Usage
+## What it does
 
-Run the editor server in the background:
+- **Claude Code** → edits `CLAUDE.md`
+- **Other agents** (Cursor, Copilot, Codex, etc.) → edits `AGENTS.md`
+
+## How to run
+
+Find and run `server.py` from this skill's `scripts/` directory:
 
 ```bash
-python3 $SKILL_DIR/scripts/server.py
+python3 "$(dirname "$(readlink -f "$(find . -path '*/ruledeck/scripts/server.py' -type f 2>/dev/null | head -1)" 2>/dev/null || find . -path '*/ruledeck/scripts/server.py' -type f | head -1)")/server.py"
 ```
 
-The browser opens automatically. If not, access the URL shown in the terminal.
+If the above is too complex, locate the script manually:
 
-## Features
+- Claude Code: `python3 .claude/skills/ruledeck/scripts/server.py`
+- Other agents: `python3 .agents/skills/ruledeck/scripts/server.py`
 
-- Dark theme markdown editor with live preview
-- Left pane: text editor / Right pane: markdown preview
-- Save with Cmd+S (Ctrl+S)
+The browser opens automatically at http://localhost:8000.
+
+## Editor features
+
+- Split view: left = editor, right = live markdown preview
+- Save: click Save button or press Cmd+S / Ctrl+S
+- Status bar shows saved / unsaved state
 - Tab key inserts indentation
-- Unsaved changes indicator in status bar
+- Auto-creates template if file doesn't exist
 
-## Stopping
+## Stopping the server
 
-- Click the "Stop" button in the UI
-- Or press Ctrl+C in the terminal
-
-## Notes
-
-- Automatically finds an available port if 8000 is in use
-- Creates a template file if CLAUDE.md / AGENTS.md doesn't exist
+- Click "Stop" in the browser UI
+- Or press Ctrl+C in terminal
